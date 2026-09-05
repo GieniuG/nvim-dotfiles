@@ -36,10 +36,12 @@ vim.keymap.set("t", "<C-w>", '<C-\\><C-n><C-w>')
 vim.keymap.set("n", "<leader>cp", ":lua require('dap').continue()<CR>")
 --ctrl + c to yank
 vim.keymap.set('v', '<C-c>', '"+y')
+vim.keymap.set('n', '<C-u>', '<C-u>zz')
+vim.keymap.set('n', '<C-d>', '<C-d>zz')
 
 
 -- color config
---vim.opt.termguicolors = true
+vim.opt.termguicolors = true
 --
 --vim.cmd('highlight Comment ctermfg=darkgrey')
 --vim.cmd('highlight Constant ctermfg=cyan')
@@ -103,3 +105,12 @@ function ExtensionRules()
 end
 
 ExtensionRules()
+
+vim.api.nvim_create_user_command('Java',function(opts)
+    local name = opts.fargs[1]
+
+    os.execute("mkdir "..name)
+    os.execute("touch ./"..name.."/Main.java")
+    vim.cmd("e "..name.."/Main.java")
+    vim.cmd("lua SampleFile()")
+end ,{nargs=1})
